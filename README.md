@@ -1,2 +1,2 @@
 # Lap-trinh-Mang
-Dự Án Chat TCP Client–Server
+Dự Án Chat P2P
