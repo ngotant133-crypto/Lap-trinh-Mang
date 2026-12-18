@@ -60,7 +60,7 @@ Các máy tính trong cùng mạng LAN tự tìm thấy nhau qua UDP broadcast, 
 
 - Python 3.13+
 - `socket`, `threading` (TCP, UDP, đa luồng)
-- CustomTkinter (giao diện)
+- Tkinter (giao diện)
 - `cryptography` (RSA, Fernet)
 - PyJWT (JWT RS256)
 - `pytest` (kiểm thử)
