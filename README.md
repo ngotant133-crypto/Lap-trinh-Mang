@@ -90,15 +90,5 @@ Các máy tính trong cùng mạng LAN tự tìm thấy nhau qua UDP broadcast, 
 └── README.md
 ```
 
-## 6. Cài đặt
 
-Yêu cầu: Python 3.13 trở lên, Windows 10/11.
-
-Nếu chỉ cần chạy ứng dụng, cài tối thiểu:
-
-```bash
-pip install customtkinter cryptography PyJWT pywinstyles
-```
-
-`pywinstyles` chỉ dùng để sửa lỗi chớp màn hình đen khi đổi kích thước cửa sổ trên Windows. Thiếu thư viện này ứng dụng vẫn chạy bình thường.
 
