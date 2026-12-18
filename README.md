@@ -1,6 +1,6 @@
 # P2PChat – Dự án Chat P2P
 
-Ứng dụng chat ngang hàng (peer-to-peer) chạy trong mạng LAN, không cần server trung tâm. Tin nhắn và file đều được mã hóa, giao diện đồ họa viết bằng CustomTkinter.
+Ứng dụng chat ngang hàng (peer-to-peer) chạy trong mạng LAN, không cần server trung tâm. Tin nhắn và file đều được mã hóa, giao diện đồ họa viết bằng Tkinter.
 
 ## 1. Thông tin nhóm
 
