@@ -70,7 +70,7 @@ Các máy tính trong cùng mạng LAN tự tìm thấy nhau qua UDP broadcast, 
 
 ```
 .
-├── Code/P2PChat
+├── Code
 │   ├── src
 │   │   ├── main.py          # điểm khởi chạy
 │   │   ├── config.py        # cấu hình chung (port, giới hạn file, timeout)
@@ -91,15 +91,29 @@ Các máy tính trong cùng mạng LAN tự tìm thấy nhau qua UDP broadcast, 
 └── README.md
 ```
 
-## 6. Nguyên tắc khi Pull và Commit
+## 6. Nguyên tắc Pull, Branch, Commit và Push
 
 **Khi Pull**
 
 - Luôn `git pull` (khuyến khích `git pull --rebase`) trước khi bắt đầu code và trước khi push để cập nhật code mới nhất, hạn chế conflict.
-- Không sửa trực tiếp trên `main` cho các tính năng lớn; nên tách nhánh theo việc đang làm (ví dụ: `feat/gui-chat`, `fix/file-transfer`).
 - Nếu có conflict, giải quyết xong phải chạy thử lại chương trình rồi mới commit tiếp.
 
-**Khi Commit & Push**
+**Khi tạo Branch (Nhánh riêng)**
+
+- Không code tính năng mới trực tiếp trên `main`; mỗi nhiệm vụ/chức năng tạo một nhánh riêng từ `main` mới nhất:
+  ```bash
+  git checkout main
+  git pull origin main
+  git checkout -b feat/controller
+  ```
+- Đặt tên nhánh bằng tiếng Anh theo mẫu `<type>/<module-or-feature>` (chữ thường, ngăn cách bằng `-`):
+  - `feat/` thêm chức năng hoặc module mới (ví dụ: `feat/controller`, `feat/gui`, `feat/discovery`)
+  - `fix/` sửa lỗi (ví dụ: `fix/file-transfer`)
+  - `docs/` cập nhật tài liệu (ví dụ: `docs/readme`)
+  - `refactor/` tối ưu hoặc sắp xếp lại code (ví dụ: `refactor/network-node`)
+  - `test/` thêm hoặc sửa unit test (ví dụ: `test/jwt-auth`)
+
+**Khi Commit**
 
 - Kiểm tra `git status` và `git diff` trước khi commit để tránh đẩy nhầm file tạm, file khóa (`*.pem`, `*.key`, `.env`) hoặc thư mục `downloads/`.
 - Chia commit nhỏ, mỗi commit chỉ làm một việc rõ ràng; đảm bảo code chạy được trước khi commit.
@@ -109,6 +123,15 @@ Các máy tính trong cùng mạng LAN tự tìm thấy nhau qua UDP broadcast, 
   - `docs:` cập nhật tài liệu
   - `refactor:` chỉnh sửa, tối ưu code không đổi tính năng
   - `test:` thêm hoặc sửa unit test
+
+**Khi Push**
+
+- Không push thẳng lên `main`; push lên nhánh riêng của mình:
+  ```bash
+  git push -u origin feat/controller
+  ```
+- Trước khi push (hoặc trước khi tạo Pull Request), đồng bộ lại `main` mới nhất vào nhánh đang làm để tự xử lý conflict trước.
+- Sau khi push xong, tạo Pull Request (PR) trên GitHub để ít nhất một thành viên khác xem qua rồi mới merge vào `main`; sau khi merge xong có thể xóa nhánh cũ cho gọn.
 
 
 
