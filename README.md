@@ -1,6 +1,6 @@
 # P2PChat – Dự án Chat P2P
 
-Ứng dụng chat ngang hàng (peer-to-peer) chạy trong mạng LAN, không cần server trung tâm. Tin nhắn và file đều được mã hóa, giao diện đồ họa viết bằng Tkinter.
+Ứng dụng chat ngang hàng (peer-to-peer) chạy trong mạng LAN, không cần server trung tâm. Tin nhắn và file đều được mã hóa, giao diện đồ họa viết bằng CustomTkinter.
 
 ## 1. Thông tin nhóm
 
@@ -61,7 +61,7 @@ Các máy tính trong cùng mạng LAN tự tìm thấy nhau qua UDP broadcast, 
 
 - Python 3.13+
 - `socket`, `threading` (TCP, UDP, đa luồng)
-- Tkinter (giao diện)
+- CustomTkinter (giao diện)
 - `cryptography` (RSA, Fernet)
 - PyJWT (JWT RS256)
 - `pytest` (kiểm thử)
@@ -90,6 +90,25 @@ Các máy tính trong cùng mạng LAN tự tìm thấy nhau qua UDP broadcast, 
 ├── requirements.txt
 └── README.md
 ```
+
+## 6. Nguyên tắc khi Pull và Commit
+
+**Khi Pull**
+
+- Luôn `git pull` (khuyến khích `git pull --rebase`) trước khi bắt đầu code và trước khi push để cập nhật code mới nhất, hạn chế conflict.
+- Không sửa trực tiếp trên `main` cho các tính năng lớn; nên tách nhánh theo việc đang làm (ví dụ: `feat/gui-chat`, `fix/file-transfer`).
+- Nếu có conflict, giải quyết xong phải chạy thử lại chương trình rồi mới commit tiếp.
+
+**Khi Commit & Push**
+
+- Kiểm tra `git status` và `git diff` trước khi commit để tránh đẩy nhầm file tạm, file khóa (`*.pem`, `*.key`, `.env`) hoặc thư mục `downloads/`.
+- Chia commit nhỏ, mỗi commit chỉ làm một việc rõ ràng; đảm bảo code chạy được trước khi commit.
+- Đặt tên commit theo mẫu `<loại>: <mô tả ngắn>`:
+  - `feat:` thêm chức năng mới
+  - `fix:` sửa lỗi
+  - `docs:` cập nhật tài liệu
+  - `refactor:` chỉnh sửa, tối ưu code không đổi tính năng
+  - `test:` thêm hoặc sửa unit test
 
 
 
