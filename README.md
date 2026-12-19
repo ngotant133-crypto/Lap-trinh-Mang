@@ -21,6 +21,7 @@
 | 3 | 066207016352 | Huỳnh Tuấn Kiệt |
 | 4 | 080205006582 | Huỳnh Minh Thiện |
 | 5 | 075206004927 | Kiều Minh Tiến |
+| 6 | 066206017698 | Nguyễn Trung Nguyên|
 
 ## 2. Giới thiệu
 
