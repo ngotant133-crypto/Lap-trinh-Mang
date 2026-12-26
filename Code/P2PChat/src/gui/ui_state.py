@@ -18,7 +18,7 @@ class UIState:
         self.peers = {}
 
         # lịch sử tin nhắn theo peer_id
-        self.massages = {}
+        self.messages = {}
 
         # trạng thái kết nối mạng
         self.connection_status = "DISCONNECTED"
@@ -51,20 +51,20 @@ class UIState:
 
         self.current_peer_id = peer_id
 
-    # massage
+    # message
 
-    def add_massage(self, peer_id, massage):
+    def add_message(self, peer_id, message):
         if not peer_id:
             raise ValueError("peer_id không được để trống")
 
-        if peer_id not in self.massages:
-            self.massages[peer_id] = []
+        if peer_id not in self.messages:
+            self.messages[peer_id] = []
 
-        self.massages[peer_id].append(massage)
+        self.messages[peer_id].append(message)
 
-    def get_massage(self, peer_id):
+    def get_message(self, peer_id):
         # trả về gui chỉ đọc dữ liệu
-        return tuple(self.massages.get(peer_id, []))
+        return tuple(self.messages.get(peer_id, []))
 
     # connection
 
