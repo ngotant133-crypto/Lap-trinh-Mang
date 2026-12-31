@@ -30,7 +30,13 @@ class RSA:
     @staticmethod
     def pem_to_public_key(pem_str: str) -> rsa.RSAPublicKey:
         return serialization.load_pem_public_key(pem_str.encode("utf-8"))
-    
+
+    @staticmethod
+    def pem_to_private_key(pem_str: str, password: bytes | None = None) -> rsa.RSAPrivateKey:
+        key = serialization.load_pem_private_key(pem_str.encode("utf-8"), password = password)
+        if not isinstance(key, rsa.RSAPrivatrKey):
+            raise TypeError("PEM không phải RSA Private key")
+        return key
     @staticmethod
     def wrap_session_key(recipient_public_key: rsa.RSAPublicKey, session_key: bytes) -> bytes:
         return recipient_public_key.encrypt(
